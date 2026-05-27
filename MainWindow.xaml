@@ -1,0 +1,25 @@
+﻿<Window x:Class="WpfApp2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp2"
+        xmlns:viewmodel="clr-namespace:WpfApp2.ViewModel"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.DataContext>
+        <viewmodel:TripViewModel />
+    </Window.DataContext>
+    <StackPanel>
+        <Label>Összes befizetés:</Label>
+        <TextBlock Text="{Binding TotalDeposit}"></TextBlock>
+        <Button Command="{Binding DeleteSelectedTripCommand}" Width="50" Content="Delete"></Button>
+        <Label>Diáknév</Label>
+        <TextBlock Text="{Binding EditedTrip.Name}"></TextBlock>
+        <TextBox Text="{Binding EditedTrip.PaidAmount}" Width="100"></TextBox>
+        <Button Command="{Binding EditeTripCommand}" Width="50" Content="Update"></Button>
+        <Label>Lista:</Label>
+        <ListView ItemsSource="{Binding Trips}" SelectedItem="{Binding SelectedTrip}"></ListView>
+        
+    </StackPanel>
+</Window>
